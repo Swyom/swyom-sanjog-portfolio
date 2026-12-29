@@ -1,7 +1,7 @@
 {
   "name": "P. Swyom Sanjog – Portfolio",
   "short_name": "Swyom Sanjog",
-  "description": "Full-stack web & mobile app developer portfolio.",
+  "description": "React Native, Expo, JavaScript, and full-stack mobile app developer portfolio of P. Swyom Sanjog.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
