@@ -1,6 +1,7 @@
 # P. Swyom Sanjog — Portfolio
 
-Personal portfolio built with React 19, Vite, Tailwind CSS v4 and GSAP (ScrollTrigger).
+Personal portfolio built with React 19, TypeScript, Vite and Tailwind CSS v4. The page is prerendered
+to static HTML at build time, then hydrated.
 Deployed to GitHub Pages under `/swyom-sanjog-portfolio/`.
 
 ## Development
@@ -8,16 +9,46 @@ Deployed to GitHub Pages under `/swyom-sanjog-portfolio/`.
 ```bash
 npm install
 npm run dev      # http://localhost:3000/swyom-sanjog-portfolio/
-npm run lint     # TypeScript type-check
-npm run build    # production build into dist/
+npm run lint     # strict TypeScript type-check
+npm run build    # production build into dist/ (bundle, then prerender)
+npm run preview  # serve dist/ locally
 npm run deploy   # build + publish dist/ to GitHub Pages
 ```
+
+## Updating content
+
+- All text, projects, services, skills and certificates live in `src/data/portfolioData.ts`.
+- Project images: add `<name>-640.webp` and `<name>-1200.webp` (8:5) to `public/assets/projects/`.
+- Certificates: add `<name>.webp` and a 560px-wide `<name>-560.webp` to `public/assets/certificates/`.
+- Tech icons: `public/assets/tech/<icon>.svg`.
+- Blog posts load from DEV.to automatically.
+
+## Structure
+
+```
+public/            static files, copied to dist/ as they are
+scripts/           prerender step used by `npm run build`
+src/
+  components/
+    layout/        header, footer
+    sections/      one file per page section
+    dialogs/       project, certificate and resume dialogs
+    ui/            shared building blocks
+  data/            portfolio content
+  hooks/  lib/     active section, DEV.to posts, contact form, asset URLs
+```
+
+## Design system
+
+Colours, type sizes and radii are tokens in the `@theme` block of `src/index.css`: `canvas` (60%, page
+background), `graphite` and `raised` (30%, bands, cards and panels) and `brand` (10%, actions and active
+states). `.section-band` gives a section the graphite background with the diagonal cut from the logo.
 
 ## SEO
 
 Already in place: descriptive title/meta description, canonical URL, Open Graph + X/Twitter
-share cards (`assets/og-image.jpg`), `ProfilePage`/`Person` structured data (JSON-LD),
-`public/sitemap.xml`, a web manifest, a no-JavaScript fallback summary, and display-sized
+share cards (`public/assets/og-image.jpg`), `ProfilePage`/`Person` structured data (JSON-LD),
+`public/sitemap.xml`, a web manifest, prerendered HTML that works without JavaScript, and display-sized
 WebP images for fast loading.
 
 After each `npm run deploy`:

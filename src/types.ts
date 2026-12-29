@@ -1,82 +1,97 @@
+import type { IconName } from './components/ui/Icon';
+import type { TECH_ICONS } from './data/portfolioData';
+
+export type TechName = keyof typeof TECH_ICONS;
+
+export interface About {
+  heading: string;
+  bio: string[];
+  features: { icon: IconName; title: string; desc: string }[];
+}
+
 export interface Project {
   id: string;
   title: string;
-  category: 'Mobile Apps' | 'Web Apps' | 'UI/UX' | 'E-Commerce' | 'Dashboards' | string;
-  description: string;
+  category: string;
+  /** Who or what the project was for. */
+  context: string;
+  date: string;
+  problem: string;
+  solution: string;
   longDescription: string;
   image: string;
-  fallbackImage?: string;
+  icon: IconName;
+  tech: TechName[];
+  /** Topics that are not technologies with an icon. */
   tags: string[];
-  liveUrl?: string;
   githubUrl?: string;
-  featured: boolean;
-  metrics?: {
-    label: string;
-    value: string;
-  }[];
-  features?: string[];
+  liveUrl?: string;
+  metrics: { label: string; value: string }[];
+  features: string[];
+}
+
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  company: string;
+  location: string;
+  period: string;
+  type: 'Freelance' | 'Internship';
+  stack: string[];
+  highlights: string[];
+}
+
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  period: string;
+}
+
+export interface ProcessStep {
+  icon: IconName;
+  title: string;
+  desc: string;
 }
 
 export interface Service {
   id: string;
+  icon: IconName;
   title: string;
   shortDesc: string;
   fullDesc: string;
-  iconName: string;
   deliverables: string[];
   tools: string[];
   timeline: string;
 }
 
-export interface TechSkill {
+export interface SkillGroup {
   name: string;
-  category: 'Frontend' | 'Mobile' | 'Backend' | 'Database' | 'BaaS' | 'Tools' | 'Design' | string;
-  icon: string;
-  color: string;
-  level: number; // percentage
-  yearsExp: string;
-}
-
-export interface Testimonial {
-  id: string;
-  quote: string;
-  author: string;
-  role: string;
-  company: string;
-  avatar: string;
-  rating: number;
+  detail?: string;
+  skills: TechName[];
 }
 
 export interface Certificate {
-  id: string;
   title: string;
   issuer: string;
-  issueDate: string;
-  credentialId?: string;
-  credentialUrl?: string;
-  image?: string;
-  skills: string[];
-  featured?: boolean;
+  date: string;
+  image: string;
+  width: number;
+  height: number;
+}
+
+export interface Recognition {
+  icon: IconName;
+  title: string;
+  detail: string;
 }
 
 export interface BlogPost {
-  id: string;
+  id: number;
   title: string;
   excerpt: string;
-  content?: string;
-  coverImage: string;
   date: string;
   readTime: string;
-  category: string;
   tags: string[];
-  url?: string;
-  featured?: boolean;
-}
-
-export interface Stat {
-  id: string;
-  label: string;
-  value: number;
-  suffix: string;
-  icon: string;
+  /** Null when DEV.to returned no usable link. */
+  url: string | null;
 }

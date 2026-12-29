@@ -1,436 +1,439 @@
-import { Project, Service, TechSkill, Testimonial, Certificate, BlogPost, Stat } from '../types';
-import { getAssetUrl } from '../utils/assets';
+import type { Brand } from '../components/ui/BrandIcon';
+import type {
+  About,
+  Certificate,
+  EducationItem,
+  ExperienceItem,
+  ProcessStep,
+  Project,
+  Recognition,
+  Service,
+  SkillGroup,
+} from '../types';
 
-export const HERO_DATA = {
-  name: "P SWYOM SANJOG",
-  title: "Mobile App Developer & BTech Student",
-  subtitles: [
-    "Mobile App Developer",
-    "React Native Specialist",
-    "Android & iOS Apps",
-    "FullStack Developer"
-  ],
-  bio: "Computer Science undergraduate specializing in cross-platform Android & iOS development with React Native, Expo, and Supabase. Delivering real apps that people can actually use.",
-  // 55 KB display-sized WebP; the full-resolution PNG is kept as a fallback
-  avatarUrl: getAssetUrl('assets/swyomIMG.webp'),
-  avatarFallbackUrl: getAssetUrl('assets/swyomIMG.png'),
-  codeSnippet: `class Developer {
-  name = 'P Swyom Sanjog';
-  role = 'Mobile App Developer';
-  stack = 'React Native & Expo';
-  mission = 'solve real problems';
-}`,
-  socials: [
-    { name: 'GitHub', icon: 'Github', url: 'https://github.com/Swyom' },
-    { name: 'LinkedIn', icon: 'Linkedin', url: 'https://www.linkedin.com/in/swyom-sanjog' },
-    { name: 'Twitter', icon: 'Twitter', url: 'https://x.com/SwyomSanjog' }
-  ]
+export const PROFILE = {
+  name: 'P. Swyom Sanjog',
+  role: 'React Native and full-stack app developer',
+  bio: 'I build cross-platform mobile apps and responsive websites end to end: the React Native or web interface, the API integration, and the Supabase or Django backend behind it. I am also completing my B.Tech in Computer Science.',
+  email: 'pswayamsanjog0@gmail.com',
+  phone: '+91 8018072417',
+  location: 'Odisha, India',
+  availability: 'Open for full-time roles, internships & freelance projects',
+  resumePdf: 'assets/Swyom Resume.pdf',
 };
 
-export const STATS_DATA: Stat[] = [
-  { id: '1', label: 'Projects Built', value: 10, suffix: '+', icon: 'Code' },
-  { id: '2', label: 'Tech Stack Proficiency', value: 100, suffix: '%', icon: 'Smile' },
-  { id: '3', label: 'Hackathons Attended', value: 5, suffix: '+', icon: 'Star' }
+export const DEVTO_USERNAME = 'swyom_sanjog_4908464907cc';
+export const DEVTO_URL = `https://dev.to/${DEVTO_USERNAME}`;
+export const GITHUB_URL = 'https://github.com/Swyom';
+
+export const SOCIALS: { name: Brand; url: string }[] = [
+  { name: 'GitHub', url: GITHUB_URL },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/swyom-sanjog' },
+  { name: 'X', url: 'https://x.com/SwyomSanjog' },
+  { name: 'DEV.to', url: DEVTO_URL },
 ];
 
-export const ABOUT_DATA = {
-  tag: "ABOUT ME",
-  heading: "Solving Real Problems. Continuous Learning.",
-  mainBio:
-    "Mobile App Developer and Computer Science & Engineering undergraduate (B.Tech) specializing in Android and iOS cross-platform app development with React Native, Expo, and JavaScript. Designed and delivered three end-to-end client applications: food pre-ordering with meal subscriptions, shop billing with emailed receipts, and a gym workout habit tracker using React Native, Expo, and Supabase. Completed internships in mobile app development at CodSoft and web development at YHills. Skilled in REST API integration, Supabase, Firebase, and PostgreSQL backends, Django, and Figma-to-UI implementation.",
+export const STATS = [
+  { value: '1 yr', label: 'React Native experience' },
+  { value: '3', label: 'freelance apps delivered' },
+  { value: '2', label: 'remote internships completed' },
+];
+
+export const ABOUT: About = {
+  heading: 'Building reliable apps, end to end',
+  /** The first paragraph is shown as the lead. */
+  bio: [
+    'B.Tech Computer Science student with 1 year of hands-on experience in React Native development, building cross-platform Android & iOS mobile applications and responsive websites.',
+    'Delivered three freelance applications end to end — a food pre-ordering and meal subscription app, a shop billing app with emailed receipts, and a daily habit tracker — handling everything from client requirements and UI implementation to Supabase backend integration.',
+    'Skilled in React Native, Expo, JavaScript (ES6+), Python, SQL, Supabase, PostgreSQL, Firebase, REST APIs, and Django, with remote internship experience at CodSoft and YHills and open-source contributions in GirlScript Summer of Code (GSSoC).',
+  ],
   features: [
     {
-      title: "Mobile First",
-      desc: "Cross-platform React Native & Expo apps with fluid UI, 60fps performance & native device integrations.",
-      icon: "Monitor",
+      icon: 'smartphone',
+      title: 'Cross-platform mobile',
+      desc: 'Android & iOS apps built with React Native and Expo using reusable components and clean, responsive UI.',
     },
     {
-      title: "Backend & APIs",
-      desc: "Robust API integrations and scalable backends with Django, REST APIs, Supabase, and PostgreSQL.",
-      icon: "Code2",
+      icon: 'server',
+      title: 'Backend and API integration',
+      desc: 'Supabase, PostgreSQL, Firebase, Django, and REST APIs wired reliably for dynamic data, auth, and storage.',
     },
     {
-      title: "Client Solutions",
-      desc: "Delivered production mobile apps for freelance clients across food, retail, and fitness industries.",
-      icon: "Zap",
+      icon: 'handshake',
+      title: 'End-to-end freelancing',
+      desc: 'Three client apps delivered from requirements gathering and UI design through backend setup and testing.',
     },
     {
-      title: "Hackathon Driven",
-      desc: "Top 6 finish at GIFT College Hackathon, BPUT HSE Safety app, and Google Arcade Top 30 ranking.",
-      icon: "UserCheck",
+      icon: 'trophy',
+      title: 'Hackathons and open source',
+      desc: 'Top 6 at GIFT College Hackathon, Top 30 in Google Arcade Program, and GSSoC open-source contributor.',
     },
   ],
 };
 
-export const SERVICES_DATA: Service[] = [
+export const EXPERIENCE: ExperienceItem[] = [
   {
-    id: 'mobile-dev',
-    title: 'Mobile App Development',
-    shortDesc: 'High-performance cross-platform iOS & Android mobile applications using React Native.',
-    fullDesc: 'Building production-ready mobile applications with React Native and Expo. Features fluid touch gestures, state management, push notifications, local storage, and smooth REST API backend integrations.',
-    iconName: 'Smartphone',
-    deliverables: ['React Native iOS & Android Apps', 'Expo Cross-Platform Builds', 'Offline Storage & Push Notifications', 'Smooth Mobile Navigation'],
-    tools: ['React Native', 'Expo', 'JavaScript', 'TypeScript', 'Supabase'],
-    timeline: '2-4 Weeks'
+    id: 'freelance-rn',
+    role: 'Freelance React Native Developer',
+    company: 'Self-Employed',
+    location: 'Remote',
+    period: 'Mar 2026',
+    type: 'Freelance',
+    stack: ['React Native', 'Expo', 'Supabase'],
+    highlights: [
+      'Food pre-ordering app: lets customers book meals for a pickup time slot and subscribe to recurring daily meal plans.',
+      'Shop billing app: staff add items, bills are generated automatically and receipts are emailed, replacing manual billing.',
+      'Habit tracker app: users add daily habits, check them off each day and track their consistency over time.',
+      'Handled each project end to end: gathered client requirements, designed the UI, built features in React Native with Expo and set up Supabase for data storage.',
+    ],
   },
   {
-    id: 'ui-ux-design',
-    title: 'UI/UX Design (Web & Mobile)',
-    shortDesc: 'Crafting intuitive, pixel-perfect user interfaces and interactive prototypes for mobile and web.',
-    fullDesc: 'User-centered design focusing on wireframing, high-fidelity UI design, user experience consistency, and interactive mobile & web prototypes using Figma and modern design systems.',
-    iconName: 'Palette',
-    deliverables: ['Mobile & Web UI Design', 'Interactive Wireframes & Prototypes', 'Responsive Layout Systems', 'Design Tokens & UI Kits'],
-    tools: ['Figma', 'UI/UX Design', 'Tailwind CSS', 'Wireframing'],
-    timeline: '1-2 Weeks'
+    id: 'codsoft-intern',
+    role: 'Mobile App Development Intern',
+    company: 'CodSoft',
+    location: 'Remote',
+    period: 'Jul 2025 – Aug 2025',
+    type: 'Internship',
+    stack: ['React Native', 'REST APIs'],
+    highlights: [
+      'Built cross-platform React Native screens from reusable UI components.',
+      'Connected REST APIs to app workflows to fetch and display data for dynamic features.',
+      'Found and fixed bugs to improve app stability and the overall user experience.',
+    ],
+  },
+  {
+    id: 'yhills-intern',
+    role: 'Web Development Intern',
+    company: 'YHills',
+    location: 'Remote',
+    period: 'Jun 2025 – Jul 2025',
+    type: 'Internship',
+    stack: ['HTML5', 'CSS3', 'JavaScript'],
+    highlights: [
+      'Built and maintained responsive web pages with HTML5, CSS3 and JavaScript for mobile, tablet and desktop screens.',
+      'Reworked page layouts with a mobile-first approach and delivered on project deadlines with the team.',
+    ],
+  },
+];
+
+export const EDUCATION: EducationItem[] = [
+  {
+    degree: 'Bachelor of Technology (B.Tech), Computer Science and Engineering',
+    institution: 'Synergy Institute of Engineering and Technology, Dhenkanal, Odisha',
+    period: '2023 – 2027',
+  },
+  {
+    degree: 'Senior Secondary (CBSE), Science (PCM) with Information Technology',
+    institution: 'Kendriya Vidyalaya No. 1, Angul, Odisha',
+    period: '2021 – 2023',
+  },
+];
+
+export const FREELANCE_PROCESS: ProcessStep[] = [
+  {
+    icon: 'messageSquare',
+    title: 'Requirements and scope',
+    desc: 'Clarify client goals, user workflows, data needs, and key screens so the app solves the real problem first.',
+  },
+  {
+    icon: 'penTool',
+    title: 'UI design and layout',
+    desc: 'Translate ideas or Figma designs into clean, mobile-first interfaces built for readability and simple navigation.',
+  },
+  {
+    icon: 'code',
+    title: 'Build and backend setup',
+    desc: 'Develop reusable React Native & Expo screens and connect Supabase, PostgreSQL, or REST APIs for live data.',
+  },
+  {
+    icon: 'rocket',
+    title: 'Testing and delivery',
+    desc: 'Test flows across Android & iOS screen sizes, fix bugs for stability, and hand over a reliable, ready-to-use app.',
+  },
+];
+
+export const SERVICES: Service[] = [
+  {
+    id: 'mobile-dev',
+    icon: 'smartphone',
+    title: 'Mobile app development',
+    shortDesc: 'One app for Android and iOS, built with React Native and Expo.',
+    fullDesc: 'End-to-end mobile app development with React Native and Expo, from reusable UI components and responsive navigation to Supabase authentication, data storage and REST API integration.',
+    deliverables: ['Cross-platform Android and iOS builds', 'Reusable React Native UI components', 'Supabase auth and data storage', 'REST API integration'],
+    tools: ['React Native', 'Expo', 'JavaScript', 'Supabase', 'REST APIs'],
+    timeline: '2–4 weeks',
   },
   {
     id: 'web-dev',
-    title: 'Web & API Development',
-    shortDesc: 'Building fast, responsive web applications and REST APIs with modern tech stacks.',
-    fullDesc: 'Frontend and full-stack web development using React, Next.js, Django, HTML5, CSS3, and Tailwind CSS. Focused on ultra-fast page load speeds, clean component architecture, and robust REST APIs.',
-    iconName: 'Globe',
-    deliverables: ['Responsive Web Applications', 'React & Next.js Frontend', 'REST API Architecture', 'Clean Component Systems'],
-    tools: ['React', 'Next.js', 'Django', 'Tailwind CSS', 'PostgreSQL'],
-    timeline: '2-3 Weeks'
+    icon: 'globe',
+    title: 'Web development',
+    shortDesc: 'Responsive websites that work on phones, tablets and desktops.',
+    fullDesc: 'Building reliable, responsive web pages with HTML5, CSS3, JavaScript and React, with content your team can manage and data connected where the site needs it.',
+    deliverables: ['Responsive web pages', 'Mobile-first layouts', 'Content management and auth flows'],
+    tools: ['React', 'HTML5', 'CSS3', 'JavaScript', 'Tailwind CSS'],
+    timeline: '2–3 weeks',
+  },
+  {
+    id: 'ui-ux-design',
+    icon: 'palette',
+    title: 'UI/UX design',
+    shortDesc: 'Clear, easy-to-use screens from your idea or your Figma file.',
+    fullDesc: 'Designing and implementing mobile-first, responsive layouts with clear navigation, strong readability and accessible flows for real users, including non-technical audiences and children.',
+    deliverables: ['Mobile-first responsive layouts', 'Figma-to-UI implementation', 'Consistent component styling', 'Clear navigation and user flows'],
+    tools: ['Figma', 'HTML5', 'CSS3', 'JavaScript', 'Tailwind CSS'],
+    timeline: '1–2 weeks',
+  },
+  {
+    id: 'backend-api',
+    icon: 'server',
+    title: 'Backend and API development',
+    shortDesc: 'The database, login and APIs your app or website runs on.',
+    fullDesc: 'Setting up database-backed workflows with Django, REST APIs, Supabase, PostgreSQL and Firebase, and connecting them to your app or website.',
+    deliverables: ['REST API connections and workflows', 'Supabase or PostgreSQL schema setup', 'Authentication flows'],
+    tools: ['Django', 'Supabase', 'PostgreSQL', 'Firebase', 'REST APIs'],
+    timeline: '2–3 weeks',
   },
   {
     id: 'redesign-debug',
-    title: 'Redesign & Debugging',
-    shortDesc: 'Refactoring existing codebases, modernizing UI layouts, and fixing complex technical bugs.',
-    fullDesc: 'Upgrading legacy codebases, refactoring UI components for modern aesthetics, diagnosing and fixing tricky frontend/backend bugs, optimizing app performance, and integrating new feature requirements.',
-    iconName: 'Wrench',
-    deliverables: ['UI/UX Layout Modernization', 'Bug Fixing & Code Refactoring', 'Performance & Speed Optimization', 'API Endpoint Integrations'],
-    tools: ['React', 'React Native', 'FastAPI', 'VS Code', 'Git'],
-    timeline: '1-2 Weeks'
-  }
+    icon: 'wrench',
+    title: 'App redesign and bug fixing',
+    shortDesc: 'A better layout and fewer bugs for the app you already have.',
+    fullDesc: 'Reworking existing page or app layouts with a mobile-first approach, diagnosing and fixing bugs to improve stability, and polishing performance and usability to meet deadlines.',
+    deliverables: ['Mobile-first layout rework', 'Bug diagnosis and stability fixes', 'Reusable component cleanup', 'API workflow debugging'],
+    tools: ['React Native', 'JavaScript', 'VS Code', 'Git & GitHub'],
+    timeline: '1–2 weeks',
+  },
 ];
 
-export const TECH_STACK: TechSkill[] = [
-  { name: 'React Native', category: 'Mobile', icon: 'reactnative', color: '#61DAFB', level: 95, yearsExp: '2+ yrs' },
-  { name: 'Expo', category: 'Mobile', icon: 'expo', color: '#FFFFFF', level: 92, yearsExp: '2+ yrs' },
-  { name: 'JavaScript', category: 'Frontend', icon: 'javascript', color: '#F7DF1E', level: 95, yearsExp: '3+ yrs' },
-  { name: 'Python', category: 'Backend', icon: 'python', color: '#3776AB', level: 92, yearsExp: '2+ yrs' },
-  { name: 'HTML5', category: 'Frontend', icon: 'html5', color: '#E34F26', level: 95, yearsExp: '3+ yrs' },
-  { name: 'CSS3', category: 'Frontend', icon: 'css3', color: '#1572B6', level: 92, yearsExp: '3+ yrs' },
-  { name: 'Tailwind CSS', category: 'Frontend', icon: 'tailwindcss', color: '#06B6D4', level: 94, yearsExp: '2+ yrs' },
-  { name: 'React', category: 'Frontend', icon: 'react', color: '#61DAFB', level: 94, yearsExp: '3+ yrs' },
-  { name: 'Django', category: 'Backend', icon: 'django', color: '#0C4B33', level: 88, yearsExp: '2+ yrs' },
-  { name: 'FastAPI', category: 'Backend', icon: 'fastapi', color: '#009688', level: 90, yearsExp: '2+ yrs' },
-  { name: 'PostgreSQL', category: 'Database', icon: 'postgresql', color: '#4169E1', level: 90, yearsExp: '2+ yrs' },
-  { name: 'Supabase', category: 'BaaS', icon: 'supabase', color: '#3ECF8E', level: 90, yearsExp: '2+ yrs' },
-  { name: 'Firebase', category: 'BaaS', icon: 'firebase', color: '#FFCA28', level: 88, yearsExp: '2+ yrs' },
-  { name: 'Node.js', category: 'Backend', icon: 'nodejs', color: '#339933', level: 88, yearsExp: '2+ yrs' },
-  { name: 'Git & GitHub', category: 'Tools', icon: 'git', color: '#F05032', level: 92, yearsExp: '3+ yrs' },
-  { name: 'VS Code', category: 'Tools', icon: 'vscode', color: '#007ACC', level: 96, yearsExp: '3+ yrs' },
-  { name: 'Figma', category: 'Design', icon: 'figma', color: '#F24E1E', level: 88, yearsExp: '2+ yrs' }
-];
+/** Technology name to file name in public/assets/tech (without extension). */
+export const TECH_ICONS = {
+  'React Native': 'react',
+  Expo: 'expo',
+  React: 'react',
+  JavaScript: 'javascript',
+  TypeScript: 'typescript',
+  'Tailwind CSS': 'tailwindcss',
+  HTML5: 'html5',
+  CSS3: 'css3',
+  Python: 'python',
+  Django: 'django',
+  FastAPI: 'fastapi',
+  'Node.js': 'nodejs',
+  PostgreSQL: 'postgresql',
+  Supabase: 'supabase',
+  Firebase: 'firebase',
+  'Git & GitHub': 'git',
+  'VS Code': 'vscode',
+  Figma: 'figma',
+} as const;
 
-export const PROJECTS_DATA: Project[] = [
+export const SKILL_GROUPS: SkillGroup[] = [
   {
-    id: 'finverse-ai',
-    title: 'Finverse AI – Smart Expense Tracker',
-    category: 'Mobile Apps',
-    description: 'A cross-platform personal finance mobile app featuring intelligent expense entry, categorization, budgeting, and interactive spending analytics.',
-    longDescription: 'Built a cross-platform finance application with React Native featuring expense entry, categorization, monthly budgeting, and spending analysis screens. Integrated backend services through REST APIs to store and retrieve expense data behind a clean, user-focused interface.',
-    image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=80',
-    fallbackImage: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=80',
-    tags: ['React Native', 'Expo', 'REST APIs', 'FinTech'],
-    liveUrl: 'https://github.com/Swyom/Finverse-AI',
-    githubUrl: 'https://github.com/Swyom/Finverse-AI',
-    featured: true,
+    name: 'Languages',
+    detail: 'ES6+, SQL',
+    skills: ['JavaScript', 'Python', 'TypeScript'],
+  },
+  {
+    name: 'Mobile',
+    detail: 'Android, iOS, Cross-Platform',
+    skills: ['React Native', 'Expo'],
+  },
+  {
+    name: 'Tools',
+    detail: 'Version control & design',
+    skills: ['Git & GitHub', 'VS Code', 'Figma'],
+  },
+  {
+    name: 'Backend & Databases',
+    detail: 'REST APIs, API Integration',
+    skills: ['Supabase', 'PostgreSQL', 'Firebase', 'Django'],
+  },
+  {
+    name: 'Frontend',
+    detail: 'Responsive Design, Figma-to-UI',
+    skills: ['React', 'HTML5', 'CSS3', 'Tailwind CSS'],
+  },
+];
+
+/**
+ * `image` is a file name prefix in public/assets/projects (`<image>-640.webp`, `<image>-1200.webp`).
+ * Matches the current resume's featured projects and three freelance client apps.
+ * `category` drives the filter. `problem` and `solution` are the two short lines on the card.
+ * Add `githubUrl` / `liveUrl` only when the link is public: private repositories show visitors a 404.
+ */
+export const PROJECTS: Project[] = [
+  {
+    id: 'ama-bhasa',
+    title: 'Ama Bhasa – Government Language-Learning App',
+    category: 'Public-interest apps',
+    context: 'Government app',
+    date: '2026',
+    problem: 'Santhali, Ho and Juang speaking students need to learn Odia, starting from the language they already speak.',
+    solution: 'Teaches Odia through the student’s mother tongue. Teachers get their own panel for word sets, audio, tests and reports.',
+    longDescription: 'Developing an Android app that helps Santhali, Ho and Juang speaking students learn Odia through their mother tongue. Features a teacher panel to manage students, assign word sets, run tests with reports and add words with audio, wrapped in a child-friendly UI inspired by Santal Sohrai art.',
+    image: 'ama-bhasa',
+    icon: 'bookOpen',
+    tech: ['React Native', 'Expo', 'Supabase'],
+    tags: ['Government App', 'EdTech'],
     metrics: [
-      { label: 'Platform', value: 'Android & iOS' },
-      { label: 'Syncing', value: 'Real-time' },
-      { label: 'Budgeting', value: 'Automated' }
+      { label: 'Languages', value: 'Santhali · Ho · Juang' },
+      { label: 'Year', value: '2026' },
+      { label: 'Backend', value: 'Supabase' },
     ],
     features: [
-      'Expense entry, tag categorization & recurring expense tracking',
-      'Visual spending analytics and interactive monthly breakdown charts',
-      'Budget limit warnings and financial milestone tracking',
-      'REST API integration for secure real-time transaction syncing'
-    ]
+      'Mother-tongue learning flows helping students learn Odia step by step',
+      'Teacher panel to manage students, assign word sets, and run tests with reports',
+      'Supabase-backed CMS to add, delete, show or hide word sets, videos, books, and audio',
+      'Child-friendly interface inspired by Santal Sohrai art with Supabase auth and storage',
+    ],
   },
   {
     id: 'smart-agriculture',
     title: 'Smart Agriculture App',
-    category: 'Mobile Apps',
-    description: 'An agricultural advisory mobile application delivering real-time weather alerts, crop monitoring, and agricultural data to farmers.',
-    longDescription: 'Built an app delivering real-time agricultural data to farmers, combining live API data with secure Supabase storage. Designed a farmer-friendly UI with clear layouts and simple navigation for users with limited technical experience.',
-    image: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1000&q=80',
-    fallbackImage: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1000&q=80',
-    tags: ['React Native', 'Expo', 'Supabase', 'REST APIs', 'AgriTech'],
-    liveUrl: 'https://github.com/Swyom/Smart-Agriculture-App',
-    githubUrl: 'https://github.com/Swyom/Smart-Agriculture-App',
-    featured: true,
+    category: 'Public-interest apps',
+    context: 'Agriculture',
+    date: 'Jan 2025',
+    problem: 'Farmers with limited technical experience need current agricultural data they can read quickly.',
+    solution: 'Combines live API data with Supabase storage in a simple interface with clear navigation.',
+    longDescription: 'Built an app that gives farmers real-time agricultural data, combining live API data with Supabase storage. Designed a simple interface with clear navigation for users with limited technical experience.',
+    image: 'smart-agriculture',
+    icon: 'sprout',
+    tech: ['React Native', 'Supabase'],
+    tags: ['REST APIs', 'AgriTech'],
     metrics: [
-      { label: 'Target', value: 'Farmers' },
-      { label: 'Data', value: 'Real-time' },
-      { label: 'Database', value: 'Supabase' }
+      { label: 'Users', value: 'Farmers' },
+      { label: 'Date', value: 'Jan 2025' },
+      { label: 'Database', value: 'Supabase' },
     ],
     features: [
-      'Real-time agricultural data and crop monitoring guidance',
-      'Live weather forecast and seasonal advisory broadcasts',
-      'Secure Supabase storage for farm records and user profiles',
-      'Accessible, farmer-friendly navigation designed for high readability'
-    ]
+      'Real-time agricultural data combining live API feeds with Supabase storage',
+      'Weather updates, crop monitoring status, and seasonal advisory cards',
+      'Simple interface with clear navigation for users with limited technical experience',
+      'High-readability layout structured for quick access in the field',
+    ],
   },
   {
     id: 'hse-safety-app',
     title: 'HSE Safety App – BPUT Hackathon',
-    category: 'Mobile Apps',
-    description: 'A workplace safety mobile app built for the BPUT Hackathon featuring rapid incident reporting, in-app safety guidelines, and emergency flows.',
-    longDescription: 'Built a workplace safety app with incident reporting, in-app safety guidelines, and quick reporting flows for field workers. Engineered under time constraints during the BPUT Hackathon with real-time reporting workflows.',
-    image: 'https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?auto=format&fit=crop&w=1000&q=80',
-    fallbackImage: 'https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?auto=format&fit=crop&w=1000&q=80',
-    tags: ['React Native', 'Expo', 'Hackathon', 'Field Safety'],
-    liveUrl: 'https://github.com/Swyom/Human-Safety-App',
+    category: 'Public-interest apps',
+    context: 'BPUT Hackathon',
+    date: '2025',
+    problem: 'Field workers need a fast way to report incidents and check safety guidelines.',
+    solution: 'Quick incident reporting, an emergency SOS alert and safety guidelines in one app.',
+    longDescription: 'Built a workplace safety app for field workers with quick incident reporting and in-app safety guidelines. Engineered under time constraints during the BPUT Hackathon for rapid, accessible hazard escalation.',
+    image: 'hse-safety',
+    icon: 'hardhat',
+    tech: ['React Native', 'Expo', 'Supabase'],
+    tags: ['Hackathon', 'Field Safety'],
     githubUrl: 'https://github.com/Swyom/Human-Safety-App',
-    featured: true,
     metrics: [
       { label: 'Event', value: 'BPUT Hackathon' },
-      { label: 'SOS Alert', value: 'Instant' },
-      { label: 'Reporting', value: 'Real-time' }
+      { label: 'Year', value: '2025' },
+      { label: 'Focus', value: 'Field Safety' },
     ],
     features: [
-      'Instant incident reporting and danger hazard escalation',
-      'In-app industrial health, safety & environment guidelines',
-      'Quick one-tap emergency flows for field workers in high-risk zones',
-      'High-contrast accessible dark interface optimized for rapid response'
-    ]
+      'Quick one-tap incident reporting and emergency SOS alert flow',
+      'In-app workplace health, safety & environment guidelines',
+      'Safety checklist tracking for field workers',
+      'High-contrast dark interface designed for fast readability on site',
+    ],
   },
   {
     id: 'food-pre-ordering',
     title: 'Food Pre-Ordering & Meal Subscription App',
-    category: 'Mobile Apps',
-    description: 'A freelance mobile app allowing customers to pre-book meals for designated pickup time slots and subscribe to recurring daily meal plans.',
-    longDescription: 'Designed and built an app for a freelance client that lets customers pre-book meals for a chosen pickup time slot and subscribe to recurring daily meal plans, ensuring orders reach the kitchen well before pickup.',
-    image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=80',
-    fallbackImage: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=80',
-    tags: ['React Native', 'Expo', 'Supabase', 'Client Project'],
-    liveUrl: 'https://github.com/Swyom/FoodDeliveryApp',
+    category: 'Client projects',
+    context: 'Freelance client',
+    date: 'Mar 2026',
+    problem: 'Customers need to book meals ahead for a set pickup time, once or every day.',
+    solution: 'Lets customers book a meal for a pickup slot and subscribe to recurring daily meal plans.',
+    longDescription: 'Handled end to end for a freelance client: gathered client requirements, designed the UI, built features in React Native with Expo, and set up Supabase for data storage so customers can book pickup time slots and subscribe to recurring daily meal plans.',
+    image: 'food-pre-ordering',
+    icon: 'utensils',
+    tech: ['React Native', 'Expo', 'Supabase'],
+    tags: ['Client Project'],
     githubUrl: 'https://github.com/Swyom/FoodDeliveryApp',
-    featured: true,
     metrics: [
-      { label: 'Order Flow', value: 'Pre-book' },
-      { label: 'Subscriptions', value: 'Daily/Weekly' },
-      { label: 'Client App', value: 'Freelance' }
+      { label: 'Order Flow', value: 'Pickup Slots' },
+      { label: 'Plans', value: 'Daily Meals' },
+      { label: 'Delivery', value: 'Freelance Client' },
     ],
     features: [
-      'Pre-booking meals for selected pickup slots with zero kitchen wait times',
-      'Recurring daily and weekly meal subscription plan management',
-      'Supabase backend integration for real-time menu and order persistence',
-      'Interactive food catalog with dietary and allergen details'
-    ]
+      'Book meals ahead for a chosen pickup time slot',
+      'Subscribe to recurring daily meal plans',
+      'End-to-end delivery from requirements and UI design to Supabase storage',
+      'Clean mobile menu and weekday subscription selector',
+    ],
   },
   {
     id: 'digital-shop-billing',
     title: 'Digital Shop Billing App',
-    category: 'Mobile Apps',
-    description: 'A mobile billing app where shop staff add items, auto-generate invoices, and email digital receipts directly to customers, replacing paper bills.',
-    longDescription: 'Developed a production app for a freelance client where staff quickly add items, auto-generate itemized bills, and email digital receipts to customers, completely replacing manual paper billing.',
-    image: 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1000&q=80',
-    fallbackImage: 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1000&q=80',
-    tags: ['React Native', 'Expo', 'Supabase', 'Client Project'],
-    liveUrl: 'https://github.com/Swyom',
-    githubUrl: 'https://github.com/Swyom',
-    featured: false,
+    category: 'Client projects',
+    context: 'Freelance client',
+    date: 'Mar 2026',
+    problem: 'The shop was billing its customers manually.',
+    solution: 'Staff add items, the bill is generated automatically, and the receipt is emailed to the customer.',
+    longDescription: 'Built end to end for a freelance client so shop staff can quickly add items, auto-generate itemized bills, and email digital receipts to customers, completely replacing manual paper billing.',
+    image: 'shop-billing',
+    icon: 'receipt',
+    tech: ['React Native', 'Expo', 'Supabase'],
+    tags: ['Client Project'],
     metrics: [
-      { label: 'Receipts', value: 'Emailed PDF' },
-      { label: 'Paper Saved', value: '100%' },
-      { label: 'Billing Speed', value: 'Instant' }
+      { label: 'Billing', value: 'Automated' },
+      { label: 'Receipts', value: 'Emailed' },
+      { label: 'Delivery', value: 'Freelance Client' },
     ],
     features: [
-      'Quick item catalog entry and automated subtotal/tax calculation',
-      'Instant digital receipt generation with automated customer emailing',
-      'Cloud storage of transaction logs via Supabase for daily sales auditing',
-      'Lightweight mobile interface optimized for fast checkout counters'
-    ]
+      'Quick item entry with automatic bill generation',
+      'Automated emailed digital receipts replacing manual paper bills',
+      'Supabase data storage for invoice and transaction records',
+      'Simple checkout UI built for fast daily counter use',
+    ],
   },
   {
     id: 'abhyas',
-    title: 'Abhyas – Daily Gym Workout Habit Tracker',
-    category: 'Mobile Apps',
-    description: 'A mobile workout logging and habit tracking application designed for logging daily gym workouts and tracking fitness consistency over time.',
-    longDescription: 'Built an app for logging daily gym workouts and tracking consistency over time. Features daily habit tracking, streak monitoring, smart reminders, and comprehensive analytics to empower users to build discipline through small, daily actions.',
-    image: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1000&q=80',
-    fallbackImage: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1000&q=80',
-    tags: ['React Native', 'Expo', 'Supabase', 'Client Project'],
-    liveUrl: 'https://github.com/Swyom/Abhyas',
-    githubUrl: 'https://github.com/Swyom/Abhyas',
-    featured: false,
+    title: 'Abhyas – Daily Habit Tracker App',
+    category: 'Client projects',
+    context: 'Freelance client',
+    date: 'Mar 2026',
+    problem: 'Daily habits are hard to keep up when progress is not visible.',
+    solution: 'Users add daily habits, check them off each day and see their consistency over time.',
+    longDescription: 'Built end to end for a freelance client: gathered requirements, designed a distraction-free dark UI, built features in React Native with Expo, and set up Supabase storage so users can add daily habits, check them off daily, and track consistency over time.',
+    image: 'abhyas',
+    icon: 'dumbbell',
+    tech: ['React Native', 'Expo', 'Supabase'],
+    tags: ['Client Project'],
     metrics: [
-      { label: 'Consistency', value: 'Streak System' },
-      { label: 'Log Speed', value: '< 2s' },
-      { label: 'Analytics', value: 'Real-time' }
+      { label: 'Tracking', value: 'Daily Streaks' },
+      { label: 'Insights', value: 'Consistency' },
+      { label: 'Delivery', value: 'Freelance Client' },
     ],
     features: [
-      'Daily gym workout logging and customizable exercise sets',
-      'Streak tracking engine with daily motivational check-in reminders',
-      'Visual progress analytics and monthly gym attendance charts',
-      'Intuitive dark mode UI engineered to eliminate distraction'
-    ]
-  }
+      'Add daily habits and check them off each day',
+      'Streak ring and consistency tracking over time',
+      'Supabase-backed persistence for user logs and history',
+      'Minimal dark interface built for daily focus',
+    ],
+  },
 ];
 
-export const TESTIMONIALS_DATA: Testimonial[] = [
-  {
-    id: '1',
-    quote: "P. Swyom Sanjog is a remarkably dedicated developer. His work on cross-platform mobile apps and backend API design demonstrates high technical clarity and strong problem-solving skills.",
-    author: "Hackathon Mentor",
-    role: "Lead Architect",
-    company: "Tech Innovation Sprint",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
-    rating: 5
-  },
-  {
-    id: '2',
-    quote: "Swyom's ability to turn an idea into a working mobile prototype rapidly during hackathons and freelance sprints is incredible. Clean code, great UI, and high execution speed.",
-    author: "Client & Collaborator",
-    role: "Product Owner",
-    company: "Freelance Client Project",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
-    rating: 5
-  },
-  {
-    id: '3',
-    quote: "Abhyas and Finverse AI are prime examples of Swyom's commitment to building practical, everyday solutions. Smooth performance, great user experience!",
-    author: "Peer Reviewer",
-    role: "Software Developer",
-    company: "BTech Tech Forum",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
-    rating: 5
-  }
+/**
+ * Titles, issuers and dates are transcribed from the certificate images themselves.
+ * `image` is a file name in public/assets/certificates (`<image>.webp` plus a `<image>-560.webp` thumbnail).
+ */
+export const CERTIFICATES: Certificate[] = [
+  { title: 'Android App Development Internship', issuer: 'CodSoft', date: 'Apr 2025', image: 'android-internship', width: 1000, height: 703 },
+  { title: 'Web Development Internship', issuer: 'YHills', date: 'Jul – Aug 2024', image: 'webdev-internship', width: 1000, height: 707 },
+  { title: 'Codenexus Hackathon, Festronix 2K26', issuer: 'GIFT Autonomous, Bhubaneswar', date: 'Feb 2026', image: 'festronix-hackathon', width: 1000, height: 707 },
+  { title: 'GenAI Buildathon, Generative AI Mastery Workshop', issuer: 'NxtWave', date: 'Aug 2025', image: 'genai-buildathon', width: 1400, height: 990 },
+  { title: 'Big Data Integration and Processing', issuer: 'UC San Diego, Coursera', date: 'Apr 2025', image: 'big-data-integration', width: 1000, height: 773 },
+  { title: 'Big Data Modeling and Management Systems', issuer: 'UC San Diego, Coursera', date: 'Apr 2025', image: 'big-data-modeling', width: 1000, height: 773 },
+  { title: 'Machine Learning With Big Data', issuer: 'UC San Diego, Coursera', date: 'Mar 2025', image: 'machine-learning-bigdata', width: 1000, height: 773 },
 ];
 
-export const CERTIFICATES_DATA: Certificate[] = [
-  {
-    id: 'cert-codsoft',
-    title: 'Mobile App Development Internship',
-    issuer: 'CodSoft',
-    issueDate: 'Aug 2025',
-    credentialId: 'CODSOFT-MOBILE-2025',
-    image: getAssetUrl('assets/android-internship.webp'),
-    skills: ['React Native', 'Expo', 'Mobile UI/UX', 'REST API Integration'],
-    featured: true
-  },
-  {
-    id: 'cert-yhills',
-    title: 'Web Development Internship',
-    issuer: 'YHills',
-    issueDate: 'Jul 2025',
-    credentialId: 'YHILLS-WEB-2025',
-    image: getAssetUrl('assets/webdev-internship.webp'),
-    skills: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Web Design'],
-    featured: true
-  },
-  {
-    id: 'cert-gift-hackathon',
-    title: 'Top 6 Team Finish — GIFT College Hackathon',
-    issuer: 'GIFT College Tech Summit',
-    issueDate: '2025',
-    credentialId: 'GIFT-HACK-TOP6',
-    image: getAssetUrl('assets/festronix-hackathon.webp'),
-    skills: ['Rapid Prototyping', 'React Native', 'Mobile Innovation', 'Problem Solving'],
-    featured: true
-  },
-  {
-    id: 'cert-google-arcade',
-    title: 'Top 30 Finish — Google Arcade Program',
-    issuer: 'Google Cloud / Google Arcade',
-    issueDate: '2024',
-    credentialId: 'GOOGLE-ARCADE-TOP30',
-    image: getAssetUrl('assets/GEN AI certificate.png'),
-    skills: ['Cloud Computing', 'Google Cloud', 'Problem Solving'],
-    featured: true
-  },
-  {
-    id: 'cert-chaicode',
-    title: 'Mobile Dev Cohort Certification',
-    issuer: 'Chai aur Code',
-    issueDate: '2025',
-    credentialId: 'CHAICODE-MOBILE-COHORT',
-    image: getAssetUrl('assets/big-data-integration.webp'),
-    skills: ['React Native', 'Mobile Architecture', 'JavaScript (ES6+)'],
-    featured: true
-  },
-  {
-    id: 'cert-genai',
-    title: 'Generative AI Certification',
-    issuer: 'GenAI & Artificial Intelligence',
-    issueDate: '2024',
-    credentialId: 'GEN-AI-2024',
-    image: getAssetUrl('assets/GEN AI certificate.png'),
-    skills: ['Generative AI', 'Prompt Engineering', 'AI Solutions', 'LLMs'],
-    featured: true
-  }
+/** Achievements & cohorts listed on the resume without a separate image card above. */
+export const RECOGNITION: Recognition[] = [
+  { icon: 'trophy', title: 'Top 6 team finish', detail: 'GIFT College Hackathon' },
+  { icon: 'medal', title: 'Top 30 ranking', detail: 'Google Arcade Program' },
+  { icon: 'gitBranch', title: 'Open-source contributor', detail: 'GirlScript Summer of Code (GSSoC)' },
+  { icon: 'graduation', title: 'Mobile Dev Cohort', detail: 'ChaiCode · Corizo' },
 ];
-
-export const BLOG_POSTS_DATA: BlogPost[] = [
-  {
-    id: 'building-react-native-apps',
-    title: 'Building Cross-Platform Mobile Apps with React Native & Expo',
-    excerpt: 'Key architectural insights, state management patterns, and performance optimizations for shipping production-ready mobile applications.',
-    content: `Building mobile applications with React Native and Expo has evolved significantly. In this article, I share my experience building habit tracking and productivity apps like Abhyas and Finverse AI.
-
-### Key Topics Covered:
-1. **Component Architecture**: Organizing UI components into reusable atomic blocks.
-2. **State Management**: Choosing between Context API and lightweight state handling.
-3. **Performance Optimization**: Reducing JS bridge overhead and optimizing image loading.
-4. **Native APIs Integration**: Handling push notifications and local storage smoothly.
-
-By focusing on clean component separation and efficient state hooks, cross-platform apps can feel just as responsive as native Swift and Kotlin applications.`,
-    coverImage: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1000&q=80',
-    date: 'Jul 15, 2025',
-    readTime: '5 min read',
-    category: 'Mobile Apps',
-    tags: ['React Native', 'Expo', 'Mobile Dev', 'Architecture'],
-    featured: true
-  },
-  {
-    id: 'fastapi-high-performance-backend',
-    title: 'Connecting React Native Frontends to High-Performance REST APIs',
-    excerpt: 'How async endpoints, structured serialization, and database pooling deliver sub-50ms response times for mobile apps.',
-    content: `Mobile applications demand fast, predictable API responses. Integrating React Native with well-structured REST APIs and databases like Supabase and PostgreSQL provides high throughput and rock-solid reliability.
-
-### Core Highlights:
-- **Async API Requests**: Non-blocking network queries for snappy app performance.
-- **Data Caching**: Offline-first storage and optimistic UI updates.
-- **Strict Data Validation**: Consistent schema validation between client and server.
-- **Database Indexing**: Optimizing query speeds for real-time mobile feeds.`,
-    coverImage: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1000&q=80',
-    date: 'Jun 28, 2025',
-    readTime: '6 min read',
-    category: 'Backend',
-    tags: ['REST APIs', 'Supabase', 'PostgreSQL', 'Mobile'],
-    featured: true
-  },
-  {
-    id: 'designing-habit-tracker-ux',
-    title: 'Designing Abhyas: Lessons in Mobile Habit Tracking & UI/UX Consistency',
-    excerpt: 'Designing dark-mode first mobile interfaces that promote daily user engagement and habit discipline.',
-    content: `Designing an app for daily habit consistency requires removing friction at every single step. In Abhyas, the goal was to make logging a workout take less than 2 seconds.
-
-### UX Design Decisions:
-- **Single-Tap Actions**: One-click check-ins directly from the home feed.
-- **Visual Micro-Feedback**: Gratifying checkmark animations and streak counters.
-- **Minimalist Dark Aesthetics**: Reduced eye strain during late-night and morning habit tracking.
-
-Great user experience isn't about adding features; it's about eliminating friction so users focus on what matters most.`,
-    coverImage: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1000&q=80',
-    date: 'May 10, 2025',
-    readTime: '4 min read',
-    category: 'Mobile Apps',
-    tags: ['UI/UX', 'Mobile Design', 'React Native', 'Tailwind CSS'],
-    featured: true
-  }
-];
-
-export const CONTACT_INFO = {
-  name: "P Swyom Sanjog",
-  email: "pswayamsanjog0@gmail.com",
-  phone: "+91 8018072417",
-  whatsapp: "+91 8018072417",
-  whatsappUrl: "https://wa.me/918018072417",
-  location: "Odisha, India",
-  availability: "Open for full-time roles, internships & freelance projects"
-};

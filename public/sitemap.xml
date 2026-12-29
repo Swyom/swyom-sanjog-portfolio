@@ -3,14 +3,35 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://swyom.github.io/swyom-sanjog-portfolio/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://swyom.github.io/swyom-sanjog-portfolio/assets/swyomIMG.webp</image:loc>
+      <image:loc>https://swyom.github.io/swyom-sanjog-portfolio/assets/images/portrait-880.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://swyom.github.io/swyom-sanjog-portfolio/assets/images/about-800.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://swyom.github.io/swyom-sanjog-portfolio/assets/og-image.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://swyom.github.io/swyom-sanjog-portfolio/assets/projects/ama-bhasa-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://swyom.github.io/swyom-sanjog-portfolio/assets/projects/smart-agriculture-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://swyom.github.io/swyom-sanjog-portfolio/assets/projects/hse-safety-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://swyom.github.io/swyom-sanjog-portfolio/assets/projects/food-pre-ordering-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://swyom.github.io/swyom-sanjog-portfolio/assets/projects/shop-billing-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://swyom.github.io/swyom-sanjog-portfolio/assets/projects/abhyas-1200.webp</image:loc>
     </image:image>
   </url>
 </urlset>

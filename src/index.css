@@ -1,227 +1,722 @@
-/* Fonts are loaded from index.html in a single request (no render-blocking CSS @import chain). */
-@import "tailwindcss";
+@import 'tailwindcss';
 
-/* Extra-small breakpoint used by the existing `xs:` utility classes */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2') format('woff2');
+}
+
+/*
+ * Colour roles, balanced across the page as 60 / 30 / 10:
+ *   60  canvas              deep charcoal page background
+ *   30  graphite, raised    bands, cards, panels, and surfaces on top of them
+ *   10  brand               calls to action, active states, key icons
+ */
+/* Phones held sideways: wide enough for two columns, but very short */
+@custom-variant short (@media (40rem <= width < 64rem) and (height < 30rem));
+
 @theme {
-  --breakpoint-xs: 30rem;
+  --font-sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+
+  --color-canvas: #131312;
+  --color-graphite: #21201f;
+  --color-raised: #2c2a29;
+  --color-line: #3b3937;
+  --color-line-strong: #77716b;
+  --color-paper: #f4f1ec;
+  --color-mute: #b3aca4;
+  --color-brand: #ff5e18;
+  --color-on-brand: #190900;
+  --color-danger: #ff9a8c;
+  --color-available: #6fcf8e;
+
+  --text-display: clamp(3rem, 9vw, 6.25rem);
+  --text-title: clamp(2rem, 4.4vw, 3.25rem);
+
+  --radius-control: 0.5rem;
+  --radius-card: 0.875rem;
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Hide scrollbars on horizontally scrolling rows while keeping them scrollable */
-@utility scrollbar-none {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* Scrolling is smoothed by GSAP ScrollSmoother (see src/lib/smoothScroll.ts);
-   CSS smooth scrolling would fight it, so it stays off. */
-html {
-  scroll-padding-top: 80px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  background-color: #08080c;
-  color: #e2e8f0;
-}
-
-h1, h2, h3, .font-heading {
-  font-family: 'Orbitron', 'Rajdhani', sans-serif;
-  letter-spacing: 0.02em;
-}
-
-code, pre, .font-mono {
-  font-family: 'Fira Code', monospace;
-}
-
-.font-techno {
-  font-family: 'Orbitron', 'Rajdhani', sans-serif;
-}
-
-.font-syne {
-  font-family: 'Syne', sans-serif;
-}
-
-.font-outfit {
-  font-family: 'Outfit', sans-serif;
-}
-
-html,
-body {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE and Edge */
-}
-
-/* Hide side scrollbar across WebKit browsers (Chrome, Safari, Edge) */
-::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
-}
-
-/* Custom Glowing and Glass Utilities */
-.text-orange-glow {
-  text-shadow: 0 0 20px rgba(255, 94, 24, 0.5);
-}
-
-.box-orange-glow {
-  box-shadow: 0 0 30px -5px rgba(255, 94, 24, 0.3);
-}
-
-.box-orange-glow-sm {
-  box-shadow: 0 0 15px -3px rgba(255, 94, 24, 0.25);
-}
-
-.bg-radial-orange {
-  background: radial-gradient(circle at center, rgba(255, 94, 24, 0.15) 0%, rgba(8, 8, 12, 0) 70%);
-}
-
-.bg-grid-pattern {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
-.bg-dot-pattern {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* Rotating portal ring animations */
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes spin-reverse-slow {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.03);
-  }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 20s linear infinite;
-}
-
-.animate-spin-reverse {
-  animation: spin-reverse-slow 25s linear infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 4s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-/* Image & Media Asset Protection */
-img {
-  -webkit-user-drag: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -ms-user-select: none;
-}
-
-/* From Uiverse.io by Rodrypaladin - Enhanced Orb Loader */
-.loader-orb {
-  width: 90px;
-  height: 90px;
-  background-color: #ff5e18;
-  border-radius: 50%;
-  box-shadow: -15px -15px 15px #ff6600, 15px -15px 15px #ff9100, 15px 15px 15px #ff5500, -15px 15px 15px #ffa600, -15px 0 15px #ff6600, 15px 0 15px #ffcc00;
-  animation: orb-rotate 1.2s infinite ease-in-out;
-  transform: rotate(0) scale(0.85);
-}
-
-@keyframes orb-rotate {
-  0% {
-    transform: rotate(360deg) scale(0.85);
-  }
-  50% {
-    transform: rotate(0) scale(1.15);
-  }
-  100% {
-    transform: rotate(360deg) scale(0.85);
-  }
-}
-
-
-/* Overlay entrance animations (modals, lightboxes, popups) */
-@keyframes modal-backdrop-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes modal-panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.modal-backdrop {
-  animation: modal-backdrop-in 0.25s ease-out both;
-}
-
-.modal-panel {
-  animation: modal-panel-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-  overscroll-behavior: contain;
-}
-
-/* Visible keyboard focus in the brand colour (base layer, so `outline-none` utilities still win) */
 @layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-paper);
+    scroll-padding-top: 4rem;
+    scrollbar-color: var(--color-line) var(--color-canvas);
+    scrollbar-gutter: stable;
+  }
+
+  /* Lock the page while a modal is open */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.12;
+  }
+
+  ::selection {
+    background-color: var(--color-brand);
+    color: var(--color-on-brand);
+  }
+
   :focus-visible {
-    outline: 2px solid #ff5e18;
-    outline-offset: 2px;
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Consistent stroke weight across all Lucide UI icons */
+  .lucide {
+    stroke-width: 1.75;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }
 
-/* Respect users who prefer reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
   }
 
+  .section {
+    padding-block: clamp(4rem, 7vw, 6.5rem);
+    scroll-margin-top: -1rem;
+  }
+
+  /* Neighbours on the same background need only one gap between them */
+  .section:not(.section-band) + .section:not(.section-band) {
+    padding-top: clamp(0.5rem, 2vw, 1.5rem);
+    scroll-margin-top: 2.5rem;
+  }
+
+  /* Graphite band with the diagonal cut from the PS logo; surfaces inside move up one step */
+  .section-band {
+    --cut: clamp(1.25rem, 4vw, 4rem);
+    --card: var(--color-raised);
+    padding-block: calc(clamp(4rem, 7vw, 6.5rem) + var(--cut) / 2);
+    background-color: var(--color-graphite);
+    clip-path: polygon(0 var(--cut), 100% 0, 100% calc(100% - var(--cut)), 0 100%);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.625rem 1.375rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      background-color 0.25s,
+      border-color 0.25s,
+      color 0.25s,
+      scale 0.2s var(--ease-smooth);
+
+    &:active {
+      scale: 0.98;
+    }
+  }
+
+  .btn-primary {
+    background-color: var(--color-brand);
+    color: var(--color-on-brand);
+
+    &:hover {
+      background-color: var(--color-paper);
+    }
+
+    &:focus-visible {
+      outline-color: var(--color-paper);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: progress;
+    }
+  }
+
+  .btn-secondary {
+    border-color: var(--color-line-strong);
+
+    &:hover {
+      border-color: var(--color-paper);
+    }
+  }
+
+  .btn-compact {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .filter {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    text-align: left;
+    border-bottom: 2px solid transparent;
+    color: var(--color-mute);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      color 0.2s,
+      border-color 0.2s;
+
+    &:hover {
+      color: var(--color-paper);
+    }
+
+    &[aria-pressed='true'] {
+      border-color: var(--color-brand);
+      color: var(--color-paper);
+    }
+  }
+
+  .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-control);
+    cursor: pointer;
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      background-color 0.2s;
+
+    &:hover:not(:disabled) {
+      color: var(--color-brand);
+      border-color: color-mix(in srgb, var(--color-brand) 45%, var(--color-line));
+      background-color: var(--color-raised);
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    font-weight: 500;
+    color: var(--color-brand);
+    text-underline-offset: 0.25em;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .link-arrow {
+    width: 1rem;
+    height: 1rem;
+    transition: translate 0.3s var(--ease-smooth);
+
+    .group:hover > & {
+      translate: 0.25rem -0.125rem;
+    }
+  }
+
+  .link-quiet {
+    display: inline-block;
+    /* 44px tap area without moving the surrounding text */
+    margin-block: -0.375rem;
+    padding-block: 0.625rem;
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 0.3em;
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--color-brand);
+    }
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--color-canvas);
+    transition:
+      border-color 0.2s,
+      background-color 0.2s;
+
+    &:hover {
+      border-color: var(--color-mute);
+    }
+
+    &:focus {
+      outline: 2px solid var(--color-brand);
+      outline-offset: 0;
+      border-color: transparent;
+    }
+
+    &[aria-invalid] {
+      border-color: var(--color-danger);
+    }
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 50;
+    padding: 0.625rem 1rem;
+    background-color: var(--color-brand);
+    color: var(--color-on-brand);
+    font-weight: 600;
+
+    &:not(:focus) {
+      transform: translateY(-200%);
+    }
+  }
+
+  /* Dropdown below the header on small screens, inline row from lg up */
+  .site-nav {
+    @media (width < 64rem) {
+      position: absolute;
+      inset: 100% 0 auto;
+      max-height: calc(100dvh - 4rem);
+      overflow-y: auto;
+      border-block: 1px solid var(--color-line);
+      background-color: var(--color-canvas);
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-0.5rem);
+      transition:
+        opacity 0.2s,
+        transform 0.2s,
+        visibility 0.2s;
+
+      &[data-open='true'] {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 40;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 0.3s,
+      border-color 0.3s;
+
+    &[data-solid='true'] {
+      border-color: var(--color-line);
+      background-color: var(--color-canvas);
+    }
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.75rem;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.2s;
+
+    &:hover,
+    &[aria-current] {
+      color: var(--color-brand);
+    }
+
+    @media (width >= 64rem) {
+      font-size: 0.9375rem;
+    }
+  }
+
+  .nav-cta {
+    @media (width >= 64rem) {
+      min-height: 2.75rem;
+      padding: 0.5rem 1.125rem;
+      border: 1px solid var(--color-brand);
+      border-radius: var(--radius-control);
+      transition:
+        background-color 0.2s,
+        color 0.2s;
+
+      &:hover,
+      &[aria-current] {
+        background-color: var(--color-brand);
+        color: var(--color-on-brand);
+      }
+
+      .nav-label::after {
+        content: none;
+      }
+    }
+  }
+
+  .nav-label {
+    position: relative;
+
+    /* Active indicator, drawn as an underline that grows from the left */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -0.375rem;
+      height: 2px;
+      background-color: var(--color-brand);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s var(--ease-smooth);
+    }
+
+    [aria-current] > &::after {
+      transform: scaleX(1);
+    }
+  }
+
+  /* No movement on hover, so images inside cards stay still */
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background-color: var(--card, var(--color-graphite));
+  }
+
+  .card-interactive {
+    overflow: hidden;
+    transition: border-color 0.25s;
+
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--color-brand);
+      }
+    }
+
+    &:has(button:focus-visible) {
+      border-color: var(--color-brand);
+    }
+  }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr auto;
+    align-items: center;
+    gap: 0.375rem 1rem;
+    width: 100%;
+    padding-block: 1.5rem;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.25s;
+
+    &:hover {
+      color: var(--color-brand);
+    }
+  }
+
+  .plus-minus {
+    position: relative;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--color-brand);
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      inset: calc(50% - 1px) 0 auto;
+      height: 2px;
+      background-color: currentColor;
+      transition: rotate 0.4s var(--ease-smooth);
+    }
+
+    &::after {
+      rotate: 90deg;
+    }
+
+    [aria-expanded='true'] > &::after {
+      rotate: 0deg;
+    }
+  }
+
+  /* Animates to the content's own height; hidden panels leave the tab order */
+  .accordion {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.4s var(--ease-smooth),
+      opacity 0.3s,
+      visibility 0.4s;
+
+    > div {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    &[data-open='true'] {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  .hero-line {
+    display: block;
+    /* Room for descenders inside the reveal mask */
+    margin-bottom: -0.16em;
+    padding-bottom: 0.16em;
+    overflow: clip;
+
+    > span {
+      display: block;
+    }
+  }
+
+  /* One faint, static light behind the portrait */
+  .hero {
+    background: radial-gradient(60rem 36rem at 78% 40%, rgb(255 255 255 / 0.045), transparent 70%);
+  }
+
+  /* Studio backdrop; the orange wedge behind the shoulders repeats the logo's diagonal cut */
+  .hero-figure {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background: radial-gradient(circle at 50% 34%, #5b5652, var(--color-raised) 68%);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 48% 0 0;
+      background-color: var(--color-brand);
+      clip-path: polygon(0 52%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    img {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: auto;
+      padding-top: 9%;
+      /* Covers the sub-pixel gap at the base */
+      margin-bottom: -2px;
+    }
+  }
+
+  .certificate-row {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-block: 0.25rem 1.25rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .certificate-zoom {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-brand);
+    color: var(--color-on-brand);
+
+    @media (hover: hover) {
+      opacity: 0;
+      transition: opacity 0.25s;
+
+      .group:hover &,
+      .group:focus-within & {
+        opacity: 1;
+      }
+    }
+  }
+
+  .post-row {
+    position: relative;
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    min-height: 8.5rem;
+    align-content: start;
+    padding-block: 1.5rem;
+    padding-right: 2.75rem;
+    border-top: 1px solid var(--color-line);
+    @media (width >= 48rem) {
+      grid-template-columns: 12.5rem 1fr;
+    }
+
+    @media (width >= 64rem) {
+      grid-template-columns: 16rem 1fr;
+    }
+  }
+
+  .dialog {
+    width: min(56rem, calc(100vw - 1.5rem));
+    max-width: none;
+    max-height: 92dvh;
+    margin: auto;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background-color: var(--color-graphite);
+    color: var(--color-paper);
+
+    &::backdrop {
+      background-color: rgb(0 0 0 / 0.75);
+    }
+  }
+}
+
+/* Motion runs on transform and opacity only, and only for visitors who allow it */
+@media (prefers-reduced-motion: no-preference) {
+  .dialog {
+    transition:
+      opacity 0.25s ease-out,
+      transform 0.25s ease-out;
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  /* Below-the-fold content: useScrollReveal adds .is-waiting, then removes it on arrival */
+  .reveal {
+    transition:
+      opacity 0.7s var(--ease-smooth) calc(var(--i, 0) * 70ms),
+      transform 0.7s var(--ease-smooth) calc(var(--i, 0) * 70ms);
+
+    &.is-waiting {
+      opacity: 0;
+      transform: translateY(1.25rem);
+      transition: none;
+    }
+  }
+
+  /* Page entrance */
+  .enter {
+    animation: rise 0.7s var(--ease-smooth) calc(var(--i, 0) * 70ms) backwards;
+  }
+
+  /* The largest text on phones slides without fading, so it paints immediately */
+  .enter-solid {
+    animation-name: slide;
+    animation-delay: 0s;
+  }
+
+  .hero-line > span {
+    animation: unmask 0.8s var(--ease-smooth) calc(var(--i, 0) * 90ms) backwards;
+  }
+
+  .hero-figure::before {
+    transform-origin: bottom;
+    animation: grow 0.85s var(--ease-smooth) 0.15s backwards;
+  }
+}
+
+/* Scroll-driven, so no scroll listener; browsers without support simply omit it */
+.scroll-progress {
+  display: none;
+
+  @supports (animation-timeline: scroll()) {
+    display: block;
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background-color: var(--color-brand);
+    transform-origin: left;
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes unmask {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .enter,
+  .enter-solid,
+  .hero-line > span,
+  .hero-figure::before {
+    animation: none;
   }
 }
