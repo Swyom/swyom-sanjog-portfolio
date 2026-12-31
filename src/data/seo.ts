@@ -10,7 +10,7 @@ import {
 } from './portfolioData';
 import {
   canonicalUrl,
-  LAST_MODIFIED,
+  LAST_MODIFIED_ISO,
   OG_IMAGE_URL,
   PERSON_ID,
   PORTRAIT_IMAGE_URL,
@@ -120,7 +120,6 @@ const projectSchema = (project: Project) => {
     schema.image = `${SITE_URL}/assets/projects/${project.image}-1200.webp`;
   }
   if (project.githubUrl) {
-    schema.codeRepository = project.githubUrl;
     schema.sameAs = project.githubUrl;
   }
   return schema;
@@ -180,7 +179,7 @@ export const getHomeMeta = (): PageMeta => {
           description:
             'Official portfolio of Swyom Sanjog (P. Swyom Sanjog), a Software Engineer, Mobile Application Developer, and React Native Developer from Odisha, India.',
           inLanguage: 'en',
-          dateModified: LAST_MODIFIED,
+          dateModified: LAST_MODIFIED_ISO,
           isPartOf: { '@id': WEBSITE_ID },
           mainEntity: { '@id': PERSON_ID },
           about: { '@id': PERSON_ID },
@@ -190,7 +189,6 @@ export const getHomeMeta = (): PageMeta => {
             width: 1200,
             height: 630,
           },
-          hasPart: { '@id': `${url}#projects` },
         },
         personEntity(),
         websiteEntity(),
@@ -237,7 +235,7 @@ export const getAboutMeta = (): PageMeta => {
           description:
             'About Swyom Sanjog (P. Swyom Sanjog): education, experience, mobile and backend skills, recognition, and frequently asked questions.',
           inLanguage: 'en',
-          dateModified: LAST_MODIFIED,
+          dateModified: LAST_MODIFIED_ISO,
           isPartOf: { '@id': WEBSITE_ID },
           mainEntity: { '@id': PERSON_ID },
         },
@@ -294,7 +292,7 @@ export const getProjectMeta = (project: Project): PageMeta => {
           name: `${project.title} — Swyom Sanjog`,
           description: project.longDescription,
           inLanguage: 'en',
-          dateModified: LAST_MODIFIED,
+          dateModified: LAST_MODIFIED_ISO,
           isPartOf: { '@id': WEBSITE_ID },
           about: { '@id': `${url}#app` },
           author: { '@id': PERSON_ID },

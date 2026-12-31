@@ -2,6 +2,7 @@
 export const SITE_URL = 'https://swyom.github.io/swyom-sanjog-portfolio';
 export const BASE_PATH = '/swyom-sanjog-portfolio/';
 export const LAST_MODIFIED = '2026-12-31';
+export const LAST_MODIFIED_ISO = '2026-12-31T00:00:00+05:30';
 export const TWITTER_HANDLE = '@SwyomSanjog';
 
 export const OG_IMAGE_URL = `${SITE_URL}/assets/og-image.jpg`;
