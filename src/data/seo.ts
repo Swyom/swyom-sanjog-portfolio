@@ -200,7 +200,6 @@ export const getHomeMeta = (): PageMeta => {
           itemListElement: PROJECTS.map((project, index) => ({
             '@type': 'ListItem',
             position: index + 1,
-            url: canonicalUrl(`/projects/${project.id}/`),
             item: projectSchema(project),
           })),
         },
