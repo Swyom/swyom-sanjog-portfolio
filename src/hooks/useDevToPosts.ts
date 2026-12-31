@@ -1,4 +1,5 @@
 import { type RefObject, useEffect, useState } from 'react';
+import { STATIC_DEVTO_POSTS } from '../data/devtoPosts';
 import { DEVTO_USERNAME } from '../data/portfolioData';
 import type { BlogPost } from '../types';
 
@@ -26,9 +27,15 @@ const toPost = (article: DevToArticle): BlogPost => ({
   url: URL.canParse(article.url) ? article.url : null,
 });
 
-/** Loads DEV.to articles once `ref` gets close to the viewport, so startup never waits on them. */
+/**
+ * Starts immediately with the verified DEV.to snapshot so prerendered HTML contains real
+ * article links and avoids layout shift; refreshes silently once scrolled near.
+ */
 export const useDevToPosts = (ref: RefObject<HTMLElement | null>, limit: number): PostsState => {
-  const [state, setState] = useState<PostsState>({ status: 'loading' });
+  const [state, setState] = useState<PostsState>({
+    status: 'ready',
+    posts: STATIC_DEVTO_POSTS.slice(0, limit),
+  });
 
   useEffect(() => {
     const element = ref.current;
@@ -40,11 +47,13 @@ export const useDevToPosts = (ref: RefObject<HTMLElement | null>, limit: number)
         const res = await fetch(`https://dev.to/api/articles?username=${DEVTO_USERNAME}&per_page=${limit}`, {
           signal: controller.signal,
         });
-        if (!res.ok) throw new Error(`DEV.to responded with ${res.status}`);
+        if (!res.ok) return;
         const articles: DevToArticle[] = await res.json();
-        setState({ status: 'ready', posts: articles.map(toPost) });
+        if (articles.length > 0) {
+          setState({ status: 'ready', posts: articles.map(toPost) });
+        }
       } catch {
-        if (!controller.signal.aborted) setState({ status: 'error' });
+        // Keep the prerendered snapshot visible if offline or rate-limited.
       }
     };
 

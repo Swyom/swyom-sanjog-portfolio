@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { GITHUB_URL, PROJECTS } from '../../data/portfolioData';
+import { routeHref } from '../../data/site';
 import { assetUrl } from '../../lib/assets';
 import { stagger } from '../../lib/motion';
 import type { Project } from '../../types';
@@ -9,24 +10,27 @@ import { Icon } from '../ui/Icon';
 import { SectionHeading } from '../ui/SectionHeading';
 import { TechChip } from '../ui/TechChip';
 
-const CATEGORIES = ['All', ...new Set(PROJECTS.map((project) => project.category))];
+const HOME_PROJECTS = PROJECTS.filter((project) => project.showOnHome !== false);
+const CATEGORIES = ['All', ...new Set(HOME_PROJECTS.map((project) => project.category))];
 
 const ProjectCard = ({ project, onSelect }: { project: Project; onSelect: (project: Project) => void }) => {
   const image = (width: number) => assetUrl(`assets/projects/${project.image}-${width}.webp`);
 
   return (
     <article className="card card-interactive group">
-      <img
-        src={image(640)}
-        srcSet={`${image(640)} 640w, ${image(1200)} 1200w`}
-        sizes="(min-width: 1280px) 586px, (min-width: 768px) 46vw, 92vw"
-        width={1200}
-        height={750}
-        loading="lazy"
-        decoding="async"
-        alt={`${project.title} mobile app interface preview`}
-        className="aspect-[16/10] w-full object-cover"
-      />
+      {project.image && (
+        <img
+          src={image(640)}
+          srcSet={`${image(640)} 640w, ${image(1200)} 1200w`}
+          sizes="(min-width: 1280px) 586px, (min-width: 768px) 46vw, 92vw"
+          width={1200}
+          height={750}
+          loading="lazy"
+          decoding="async"
+          alt={project.imageAlt ?? `${project.title} mobile app interface preview`}
+          className="aspect-[16/10] w-full object-cover"
+        />
+      )}
 
       <div className="flex grow flex-col p-5 sm:p-7">
         <p className="flex items-center gap-2.5 text-sm text-mute">
@@ -90,7 +94,7 @@ const ProjectCard = ({ project, onSelect }: { project: Project; onSelect: (proje
 
 export const Projects = ({ onSelect }: { onSelect: (project: Project) => void }) => {
   const [category, setCategory] = useState('All');
-  const visible = category === 'All' ? PROJECTS : PROJECTS.filter((project) => project.category === category);
+  const visible = category === 'All' ? HOME_PROJECTS : HOME_PROJECTS.filter((project) => project.category === category);
 
   return (
     <section id="work" className="section">
@@ -104,7 +108,7 @@ export const Projects = ({ onSelect }: { onSelect: (project: Project) => void })
             </a>
           }
         >
-          Six mobile apps: three delivered to freelance clients, and three for language learning, farming and field safety.
+          Six featured mobile apps: three delivered to freelance clients, and three for language learning, farming and field safety.
         </SectionHeading>
 
         <div className="mb-8 flex flex-wrap gap-x-6 gap-y-1" role="group" aria-label="Filter projects">
@@ -122,6 +126,19 @@ export const Projects = ({ onSelect }: { onSelect: (project: Project) => void })
             </li>
           ))}
         </ul>
+
+        <div className="reveal mt-10 border-t border-line pt-6">
+          <p className="text-sm font-semibold text-mute">Full project case studies</p>
+          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            {PROJECTS.map((project) => (
+              <li key={project.id}>
+                <a href={routeHref(`/projects/${project.id}/`)} className="link-quiet text-mute">
+                  {project.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

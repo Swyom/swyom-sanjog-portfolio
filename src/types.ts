@@ -19,7 +19,17 @@ export interface Project {
   problem: string;
   solution: string;
   longDescription: string;
-  image: string;
+  /** Dedicated case study route content (all strictly verified facts). */
+  problemStatement: string;
+  contribution: string;
+  implementation: string[];
+  applicationCategory: string;
+  operatingSystem: string;
+  /** Controls whether the project appears in the balanced 6-card homepage grid. */
+  showOnHome?: boolean;
+  /** Optional file name prefix in public/assets/projects (`<image>-640.webp`, `<image>-1200.webp`). */
+  image?: string;
+  imageAlt?: string;
   icon: IconName;
   tech: TechName[];
   /** Topics that are not technologies with an icon. */
@@ -28,6 +38,11 @@ export interface Project {
   liveUrl?: string;
   metrics: { label: string; value: string }[];
   features: string[];
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
 }
 
 export interface ExperienceItem {

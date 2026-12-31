@@ -468,7 +468,8 @@
       rotate: 90deg;
     }
 
-    [aria-expanded='true'] > &::after {
+    [aria-expanded='true'] > &::after,
+    details[open] > summary > &::after {
       rotate: 0deg;
     }
   }

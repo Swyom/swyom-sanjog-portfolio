@@ -49,7 +49,7 @@ export const ResumeDialog = ({ onClose }: { onClose: () => void }) => {
             src={assetUrl('assets/images/resume-preview.webp')}
             width={1300}
             height={1839}
-            alt="Resume of P. Swyom Sanjog. Download the PDF for a text version."
+            alt="Resume of Swyom Sanjog (P. Swyom Sanjog). Download the PDF for a text version."
             className="block h-auto max-w-none bg-white"
             style={{ width: `${ZOOM_LEVELS[zoom] * 100}%` }}
           />

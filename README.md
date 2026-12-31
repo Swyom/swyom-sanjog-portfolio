@@ -1,7 +1,7 @@
-# P. Swyom Sanjog — Portfolio
+# Swyom Sanjog — Portfolio
 
-Personal portfolio built with React 19, TypeScript, Vite and Tailwind CSS v4. The page is prerendered
-to static HTML at build time, then hydrated.
+Personal portfolio of **Swyom Sanjog** (`P. Swyom Sanjog`) built with React 19, TypeScript, Vite and Tailwind CSS v4.
+Every route (`/`, `/about/`, `/projects/<id>/`) and the custom `404.html` page are prerendered to static HTML at build time with unique SEO tags and JSON-LD structured data, then hydrated.
 Deployed to GitHub Pages under `/swyom-sanjog-portfolio/`.
 
 ## Development
@@ -56,7 +56,7 @@ After each `npm run deploy`:
 1. In [Google Search Console](https://search.google.com/search-console) (property
    `https://swyom.github.io/swyom-sanjog-portfolio/`, already verified), open **Sitemaps** and
    submit `sitemap.xml`, then use **URL Inspection → Request indexing** on the home page.
-2. Update `<lastmod>` in `public/sitemap.xml` and `dateModified` in `index.html` when content changes.
+2. Update `LAST_MODIFIED` in `src/data/site.ts`, `scripts/prerender.mjs`, and `public/sitemap.xml` when content changes. (`npm run build` automatically regenerates `dist/sitemap.xml` with all 9 canonical URLs.)
 3. Check share previews with the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/)
    and validate structured data with the [Rich Results Test](https://search.google.com/test/rich-results).
 4. Link to the portfolio from your GitHub profile README, LinkedIn "Website" field, X bio and

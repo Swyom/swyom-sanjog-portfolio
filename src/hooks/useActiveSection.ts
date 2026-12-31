@@ -5,6 +5,7 @@ export const useActiveSection = (ids: readonly string[]): string => {
   const [active, setActive] = useState(ids[0]);
 
   useEffect(() => {
+    if (ids.length === 0) return;
     const observer = new IntersectionObserver(
       (entries) => {
         const current = entries.find((entry) => entry.isIntersecting);

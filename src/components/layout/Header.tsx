@@ -1,18 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { routeHref } from '../../data/site';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { assetUrl } from '../../lib/assets';
 import { NAV_ITEMS } from './navItems';
 
 const SECTION_IDS = ['home', ...NAV_ITEMS.map((item) => item.id)];
 
-export const Header = () => {
-  const activeSection = useActiveSection(SECTION_IDS);
+export const Header = ({ route = '/' }: { route?: string }) => {
+  const isHome = route === '/';
+  const activeSection = useActiveSection(isHome ? SECTION_IDS : []);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+
+  const navHref = (id: string) => {
+    if (id === 'about' && !isHome) return routeHref('/about/');
+    return isHome ? `#${id}` : `${routeHref('/')}#${id}`;
+  };
+
+  const navCurrent = (id: string): 'true' | 'page' | undefined => {
+    if (isHome) return activeSection === id ? 'true' : undefined;
+    if (id === 'about' && route === '/about/') return 'page';
+    if (id === 'work' && route.startsWith('/projects/')) return 'page';
+    return undefined;
+  };
 
   // The header turns solid once the marker at the very top of the page scrolls away
   useEffect(() => {
@@ -46,7 +60,7 @@ export const Header = () => {
       <div ref={topRef} className="absolute top-0 h-3 w-px" aria-hidden="true" />
       <header ref={headerRef} data-solid={scrolled || menuOpen} className="site-header">
         <div className="container-page flex h-16 items-center justify-between">
-          <a href="#home" aria-label="P. Swyom Sanjog, back to top" className="-m-1.5 shrink-0 p-1.5 transition-opacity duration-200 hover:opacity-85" onClick={() => setMenuOpen(false)}>
+          <a href={isHome ? '#home' : routeHref('/')} aria-label="Swyom Sanjog, back to home" className="-m-1.5 shrink-0 p-1.5 transition-opacity duration-200 hover:opacity-85" onClick={() => setMenuOpen(false)}>
             <img
               src={assetUrl('assets/images/logo.webp')}
               alt=""
@@ -73,8 +87,8 @@ export const Header = () => {
               {NAV_ITEMS.map(({ label, id, icon: ItemIcon }) => (
                 <li key={id}>
                   <a
-                    href={`#${id}`}
-                    aria-current={activeSection === id ? 'true' : undefined}
+                    href={navHref(id)}
+                    aria-current={navCurrent(id)}
                     className={id === 'contact' ? 'nav-link nav-cta' : 'nav-link'}
                     onClick={() => setMenuOpen(false)}
                   >

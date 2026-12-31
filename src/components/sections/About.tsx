@@ -1,4 +1,6 @@
+import { ArrowRight } from 'lucide-react';
 import { ABOUT } from '../../data/portfolioData';
+import { routeHref } from '../../data/site';
 import { assetUrl } from '../../lib/assets';
 import { stagger } from '../../lib/motion';
 import { Icon } from '../ui/Icon';
@@ -9,7 +11,15 @@ const [LEAD, ...DETAILS] = ABOUT.bio;
 export const About = () => (
   <section id="about" className="section">
     <div className="container-page">
-      <SectionHeading title={ABOUT.heading} />
+      <SectionHeading
+        title={ABOUT.heading}
+        aside={
+          <a href={routeHref('/about/')} className="link group">
+            Full About page
+            <ArrowRight className="link-arrow" aria-hidden="true" />
+          </a>
+        }
+      />
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <img
           src={assetUrl('assets/images/about-480.webp')}
@@ -19,7 +29,7 @@ export const About = () => (
           height={1067}
           loading="lazy"
           decoding="async"
-          alt="Illustration of P. Swyom Sanjog planning an app at a desk with code on the monitors"
+          alt="Illustration of Swyom Sanjog planning a mobile app at a desk with code on the monitors"
           className="reveal aspect-square w-full rounded-card object-cover object-[50%_30%] sm:aspect-[16/10] lg:aspect-[4/5]"
         />
         <div>

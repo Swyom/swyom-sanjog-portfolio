@@ -70,7 +70,7 @@ export const Blog = () => {
               </div>
               <noscript>
                 <p className="border-b border-line py-6 text-mute">
-                  JavaScript is disabled. Read P. Swyom Sanjog’s latest React Native and web development articles directly on{' '}
+                  JavaScript is disabled. Read Swyom Sanjog’s latest React Native and web development articles directly on{' '}
                   <a className="text-brand underline underline-offset-4" href={DEVTO_URL} target="_blank" rel="noopener noreferrer">
                     DEV.to
                   </a>

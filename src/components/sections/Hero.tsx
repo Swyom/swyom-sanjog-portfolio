@@ -15,18 +15,18 @@ export const Hero = ({ onOpenResume }: { onOpenResume: () => void }) => (
       <div>
         <h1 className="text-display leading-[0.94] font-bold tracking-[-0.045em]">
           <span className="hero-line">
-            <span style={stagger(0)}>P. Swyom</span>
+            <span style={stagger(0)}>Swyom</span>
           </span>{' '}
           <span className="hero-line">
             <span style={stagger(1)}>Sanjog</span>
           </span>
         </h1>
-        <p className="enter mt-6 text-xl font-semibold tracking-tight text-balance sm:text-3xl short:text-2xl" style={stagger(2)}>
-          {/* Keeps "full-stack" from splitting at its hyphen */}
+        <p className="enter mt-6 text-lg font-semibold tracking-tight text-balance sm:text-2xl short:text-xl" style={stagger(2)}>
+          {/* Keeps hyphenated or pipe-separated terms cleanly aligned */}
           {PROFILE.role.split(' ').map((word, index) => (
-            <Fragment key={word}>
+            <Fragment key={`${word}-${index}`}>
               {index > 0 && ' '}
-              <span className="whitespace-nowrap">{word}</span>
+              <span className={word === '|' ? 'text-brand' : 'whitespace-nowrap'}>{word}</span>
             </Fragment>
           ))}
         </p>
@@ -62,7 +62,7 @@ export const Hero = ({ onOpenResume }: { onOpenResume: () => void }) => (
             width={880}
             height={890}
             fetchPriority="high"
-            alt="Portrait of P. Swyom Sanjog, React Native and mobile app developer"
+            alt="Portrait of Swyom Sanjog, Software Engineer and React Native mobile app developer"
           />
         </picture>
       </div>

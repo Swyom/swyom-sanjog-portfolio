@@ -1,4 +1,44 @@
+# Note: GitHub Pages project sites under /swyom-sanjog-portfolio/ cannot override
+# the domain root (https://swyom.github.io/robots.txt). This file documents the
+# intended crawler policy for this site and will take effect if moved to a custom domain.
+
+# Default rule for general crawlers
 User-agent: *
+Allow: /
+
+# Search and AI retrieval / answer engine crawlers (allowed for search visibility)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+# Model-training crawlers (kept separate from search crawlers for independent control)
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://swyom.github.io/swyom-sanjog-portfolio/sitemap.xml
